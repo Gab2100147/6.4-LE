@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning Task - SVG Text Art</title>
+<style>
+  body { margin: 0; padding: 20px; background: #f2f2f2; font-family: Georgia, serif; text-align: center; }
+  h1 { margin: 0 0 4px; }
+  p.sub { margin: 0 0 16px; color: #555; }
+  svg { max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+</style>
+</head>
+<body>
+<h1>SVG Text Art</h1>
+<p class="sub">"Love all, trust a few, do wrong to none." — William Shakespeare</p>
+
+<svg width="900" height="780" viewBox="0 0 900 780" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Heart-shaped paths (each ring is the outer heart scaled toward the centre) -->
+    <path id="heart1" d="M450 690 C150 480 100 250 250 160 C340 105 430 150 450 250 C470 150 560 105 650 160 C800 250 750 480 450 690 Z"/>
+    <path id="heart2" d="M450 621.1 C228 465.7 191 295.5 302 228.9 C368.6 188.2 435.2 221.5 450 295.5 C464.8 221.5 531.4 188.2 598 228.9 C709 295.5 672 465.7 450 621.1 Z"/>
+    <path id="heart3" d="M450 557.5 C300 452.5 275 337.5 350 292.5 C395 265 440 287.5 450 337.5 C460 287.5 505 265 550 292.5 C625 337.5 600 452.5 450 557.5 Z"/>
+    <path id="heart4" d="M450 499.2 C366 440.4 352 376 394 350.8 C419.2 335.4 444.4 348 450 376 C455.6 348 480.8 335.4 506 350.8 C548 376 534 440.4 450 499.2 Z"/>
+    <!-- four-point sparkle path -->
+    <path id="spark" d="M0 -16 Q0 0 16 0 Q0 0 0 16 Q0 0 -16 0 Q0 0 0 -16 Z"/>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0" stop-color="#3a1030"/>
+      <stop offset="1" stop-color="#120514"/>
+    </radialGradient>
+    <linearGradient id="core" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8aa8"/>
+      <stop offset="1" stop-color="#d81b4f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="780" fill="url(#bg)"/>
+
+  <g transform="translate(0,-20)">
+    <!-- faint heart outlines -->
+    <g fill="none" stroke-width="1.5" opacity=".35">
+      <use href="#heart1" stroke="#ff5c8a"/>
+      <use href="#heart2" stroke="#ff7fa3"/>
+      <use href="#heart3" stroke="#ffa6bf"/>
+      <use href="#heart4" stroke="#ffd1dc"/>
+    </g>
+
+    <!-- text written along each heart path -->
+    <g font-family="Georgia, 'Times New Roman', serif" font-style="italic">
+      <text font-size="30" fill="#ff5c8a" font-weight="bold">
+        <textPath href="#heart1" textLength="1850" lengthAdjust="spacing">Love all, trust a few, do wrong to none • Love all, trust a few, do wrong to none • Love all, trust a few, do wrong to none •</textPath>
+      </text>
+      <text font-size="26" fill="#ff86a8">
+        <textPath href="#heart2" textLength="1365" lengthAdjust="spacing">Love all, trust a few, do wrong to none • Love all, trust a few, do wrong to none •</textPath>
+      </text>
+      <text font-size="21" fill="#ffadc4">
+        <textPath href="#heart3" textLength="920" lengthAdjust="spacing">Love all, trust a few, do wrong to none • Love all, trust a few, do wrong to none •</textPath>
+      </text>
+      <text font-size="19" fill="#ffd9e3">
+        <textPath href="#heart4" textLength="510" lengthAdjust="spacing">Love all, trust a few, do wrong to none •</textPath>
+      </text>
+    </g>
+
+    <!-- solid heart at the centre -->
+    <path d="M450 690 C150 480 100 250 250 160 C340 105 430 150 450 250 C470 150 560 105 650 160 C800 250 750 480 450 690 Z"
+          transform="translate(450 425) scale(0.17) translate(-450 -425)" fill="url(#core)" stroke="#fff" stroke-width="10" stroke-opacity=".6"/>
+  </g>
+
+  <!-- sparkles -->
+  <g fill="#ffe6ee">
+    <use href="#spark" transform="translate(95 110) scale(1.2)"/>
+    <use href="#spark" transform="translate(810 95) scale(1.5)"/>
+    <use href="#spark" transform="translate(70 560) scale(.9)"/>
+    <use href="#spark" transform="translate(835 520) scale(1.1)"/>
+    <use href="#spark" transform="translate(790 690) scale(.8)"/>
+    <use href="#spark" transform="translate(120 690) scale(1)"/>
+  </g>
+
+  <!-- caption -->
+  <text x="450" y="758" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#ffc2d2" font-style="italic">— William Shakespeare, All's Well That Ends Well</text>
+</svg>
+</body>
+</html>
